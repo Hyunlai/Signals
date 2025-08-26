@@ -1,7 +1,10 @@
 from django.urls import path
+from .views import TweetListView, TweetDetailView, TweetCreateView, tweets_home
+from . import views
 
-from.views import *
 urlpatterns = [
-    path('', TweetListView.as_view(), name='list_view'),
-    path('1/', TweetDetailView.as_view(), name='detail_view'),
+    path('home/', views.tweets_home, name='tweets_home'),
+    path('create/', TweetCreateView.as_view(), name='create_tweet'),
+    path('list/', TweetListView.as_view(), name='list_view'),
+    path('<int:pk>/', TweetDetailView.as_view(), name='detail_view'),
 ]

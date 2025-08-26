@@ -1,19 +1,91 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Tweets</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Tweets</title>
+    <style>
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(135deg, #ffecd2, #fcb69f);
+            color: #4b2e2e;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2rem;
+            color: #8b4513;
+            margin-top: 20px;
+            text-shadow: 2px 2px 6px rgba(255, 140, 0, 0.5);
+        }
+
+        .tweet-list {
+            width: 80%;
+            max-width: 700px;
+            margin: 30px auto;
+            padding: 20px;
+            background: #fff8f0cc;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(120,60,0,0.3);
+        }
+
+        .tweet-item {
+            background: #ffe0b2;
+            border: 2px solid #d2691e;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 15px;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .tweet-item:hover {
+            transform: scale(1.03);
+            background: #ffcc80;
+        }
+
+        .tweet-item a {
+            text-decoration: none;
+            color: #4b2e2e;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+    </style>
 </head>
 <body>
-    <h1>All Tweets</h1>
-    <ul>
+    <h1>🍂 Tweets Created 🍂</h1>
+    <div class="tweet-list">
         {% for tweet in object_list %}
-            <li>
-                <a href="{{ tweet.id }}/static">{{ tweet.content }}</a>
-                <small>({{ tweet.created_at }})</small>
-            </li>
-        {% empty %}
-            <li>No tweets yet.</li>
+        <div class="tweet-item">
+            <a href="{% url 'detail_view' tweet.id %}">
+                {{ tweet.title|default:"Untitled Tweet" }} — {{ tweet.content|truncatewords:10 }}
+            </a>
+        </div>
         {% endfor %}
-    </ul>
+    <div class="back-btn">
+    <a href="{% url 'tweets_home' %}">⬅️ Back to Menu</a>
+</div>
+
+<style>
+.back-btn {
+    margin-top: 20px;
+    text-align: center;
+}
+.back-btn a {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #d2691e;
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: bold;
+}
+.back-btn a:hover {
+    background-color: #a84b0f;
+}
+</style>
+
+    </div>
 </body>
 </html>

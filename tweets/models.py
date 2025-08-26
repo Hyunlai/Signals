@@ -16,6 +16,7 @@ class Tweet(models.Model):
 #   CASCADE deletes any content related to a deleted object or user
     user = models.ForeignKey(User, on_delete=models.CASCADE)
 # v Expanding Tweet to CharField to give flexibility to assign max characters instead of TextField
+    title = models.CharField(max_length=100, default="Untitled")
     content = models.CharField(max_length=500)
 # v Adding additional Tracking for when a tweet is updated and created
     updated = models.DateTimeField(auto_now=True)
@@ -23,7 +24,7 @@ class Tweet(models.Model):
 # v Updating model to fit user-friendly value
 # v Creating Function inside the model
     def __str__(self):
-        return str(self.content)
+        return str(self.title)
     # ^ This block assigns a string value for each object.
     # for now the title of the tweet would be the tweet itself
 

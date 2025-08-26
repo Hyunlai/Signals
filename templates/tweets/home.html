@@ -1,13 +1,55 @@
-{% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <link href="{% static 'css/bootstrap.css' %}" rel="stylesheet" >
-    <meta charset="UTF-8">
-    <title>Hello World</title>
+    <title>Tweets Home</title>
+    <style>
+        body {
+            font-family: "Comic Sans MS",cursive, sans-serif;
+            background: linear-gradient(120deg, #f093fb, #f5576c);
+            color: white;
+            font-size: 2rem;
+            text-align: center;
+            padding-top: 100px;
+        }
+        .btn {
+            display: inline-block;
+            margin: 20px;
+            padding: 15px 40px;
+            font-size: 18px;
+            font-weight: bold;
+            text-decoration: none;
+            color: white;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.2);
+            border: 2px solid white;
+            transition: 0.3s;
+        }
+        .btn:hover {
+            background: white;
+            color: #f5576c;
+        }
+    </style>
 </head>
 <body>
-Hello >:3
+    <h1>Welcome</h1>
+    <a class="btn" href="{% url 'create_tweet' %}">➕ Create Tweet</a>
+    <a class="btn" href="{% url 'list_view' %}">📜 View Tweets</a>
 </body>
-    <script src="{% static 'js/bootstrap.js' %} "></script>
 </html>
+<form method="post" action="{% url 'logout' %}">
+    {% csrf_token %}
+    <button type="submit" style="
+        display: inline-block;
+        background: linear-gradient(135deg, #a8e6cf, #dcedc1, #ffd3b6, #ffaaa5);
+        color: #333;
+        font-weight: bold;
+        padding: 10px 25px;
+        border-radius: 12px;
+        text-decoration: none;
+        cursor: pointer;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    ">
+        🌸 Logout
+    </button>
+</form>
